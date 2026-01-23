@@ -494,8 +494,8 @@ if (items.length === 0) {
 After creating the file, verify it's accessible:
 
 ```bash
-# In development (Vite)
-curl http://localhost:5173/silent-check-sso.html
+# In development (Vite on Replit)
+curl http://localhost:5000/silent-check-sso.html
 
 # Should return the HTML content
 ```

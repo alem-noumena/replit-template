@@ -410,7 +410,7 @@ docker compose exec keycloak ldd /usr/bin/curl | grep "not found"
 
 **Error:** Keycloak shows "Invalid parameter: redirect_uri" error page
 
-**Cause:** When hostname is configured (via `--hostname` flags or `KC_HOSTNAME`), Keycloak becomes stricter about redirect URIs. The frontend (running on `localhost:5173`) sends redirect URIs that don't match Keycloak's expected patterns.
+**Cause:** When hostname is configured (via `--hostname` flags or `KC_HOSTNAME`), Keycloak becomes stricter about redirect URIs. The frontend (running on `localhost:5000`) sends redirect URIs that don't match Keycloak's expected patterns.
 
 **Solution 1: Configure Keycloak to Allow Flexible Redirect URIs**
 
@@ -640,7 +640,7 @@ services:
       context: frontend
       dockerfile: Dockerfile.dev
     ports:
-      - "${FRONTEND_PORT:-5173}:5173"
+      - "${FRONTEND_PORT:-5000}:5000"
     volumes:
       - ./frontend:/app:delegated
       - /app/node_modules
@@ -663,7 +663,7 @@ docker compose restart nginx-proxy frontend
 Test CORS preflight:
 ```bash
 curl -v -X OPTIONS http://localhost:12001/api/npl/winecellar/Wine \
-  -H "Origin: http://localhost:5173" \
+  -H "Origin: http://localhost:5000" \
   -H "Access-Control-Request-Method: GET"
 ```
 
