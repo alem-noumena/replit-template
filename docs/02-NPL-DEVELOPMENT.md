@@ -29,7 +29,7 @@ protocol[pParty1, pParty2] ProtocolName(
     initial state created;
     state active;
     final state completed;
-    
+
     // Protocol body with permissions, obligations, etc.
 }
 ```
@@ -103,25 +103,25 @@ Use **inline comments** directly after variable declarations:
 protocol[pBank, pClient] DogTraining(
     // @frontend: Display as main title in detail page header
     var dogName: Text,
-    
+
     // @frontend: Display in "Basic Information" section as read-only text
     // @frontend: Label: "Owner Name"
     var ownerName: Text,
-    
+
     // @frontend: Display in "Training Progress" section as table
     // @frontend: Table columns: Command, Status, Date Learned, Proficiency
     // @frontend: Format: Status as chip (green=learned, yellow=in-progress, red=not-started)
     var learnedCommands: List<Command>,
-    
+
     // @frontend: Display in "Training Progress" section as KPI card
     // @frontend: Format: Large number with percentage, color based on value (green if >80%)
     // @frontend: Label: "Overall Progress"
     var overallProgress: Number,
-    
+
     // @frontend: Display in "Schedule" section as calendar/date picker
     // @frontend: Format: Date picker for scheduling next training session
     var nextTrainingDate: LocalDate,
-    
+
     // @frontend: Display in "Basic Information" section as dropdown
     // @frontend: Options: "Puppy", "Adult", "Senior"
     // @frontend: Label: "Age Category"
@@ -205,13 +205,13 @@ Variables with the same section name are grouped together:
 protocol[pBank] Example(
     // @frontend: Display in "Basic Information" section
     var name: Text,
-    
+
     // @frontend: Display in "Basic Information" section
     var description: Text,
-    
+
     // @frontend: Display in "Financial Details" section
     var amount: Number,
-    
+
     // @frontend: Display in "Financial Details" section
     var currency: Currency
 ) {
@@ -244,34 +244,34 @@ package dogtraining
 protocol[admin, trainer, guest] DogTraining(
     // @frontend: Display as main title in detail page header
     var dogName: Text,
-    
+
     // @frontend: Display in "Owner Information" section
     // @frontend: Label: "Owner Name"
     var ownerName: Text,
-    
+
     // @frontend: Display in "Owner Information" section
     // @frontend: Label: "Owner Email"
     var ownerEmail: Text,
-    
+
     // @frontend: Display in "Training Progress" section as table
     // @frontend: Table columns: Command, Status, Date Learned, Proficiency Score
     // @frontend: Format: Status as chip (green=learned, yellow=in-progress, red=not-started)
     var learnedCommands: List<Command>,
-    
+
     // @frontend: Display in "Training Progress" section as KPI card
     // @frontend: Format: Large number with percentage, color green if >80%, yellow if 50-80%, red if <50%
     // @frontend: Label: "Overall Progress"
     var overallProgress: Number,
-    
+
     // @frontend: Display in "Schedule" section as date picker
     // @frontend: Label: "Next Training Session"
     var nextTrainingDate: LocalDate,
-    
+
     // @frontend: Display in "Basic Information" section as dropdown
     // @frontend: Options: "Puppy", "Adult", "Senior"
     // @frontend: Label: "Age Category"
     var ageCategory: Text,
-    
+
     // @frontend: Display in "Basic Information" section as chip
     // @frontend: Color mapping: "active"=green, "on-hold"=yellow, "completed"=blue
     // @frontend: Label: "Training Status"
@@ -280,15 +280,15 @@ protocol[admin, trainer, guest] DogTraining(
     initial state created;
     state inProgress;
     final state completed;
-    
+
     // @frontend: Display in "Training History" section as table
     // @frontend: Table columns: Date, Trainer, Command, Result, Notes
     private var trainingHistory: List<TrainingSession> = listOf<TrainingSession>();
-    
+
     // @frontend: Display in "Statistics" section as KPI cards
     // @frontend: Format: Number with label "Total Sessions"
     private var totalSessions: Number = 0;
-    
+
     // Protocol permissions...
 }
 ```
@@ -323,6 +323,16 @@ protocol[admin, trainer, guest] DogTraining(
 - Group related variables logically
 - Use `@frontend` comments to organize into sections
 - Mark private variables that shouldn't be displayed
+
+### 5. File Structure
+- One protocol per file
+- the file name should have the same name as the protocol
+
+### 6. Joins
+- do not use "id" references in protocols
+- instead use protocols as variables
+- to model 1:n relationships use List<ProtocolName>
+
 
 ---
 
@@ -441,8 +451,8 @@ Every statement must end with a semicolon, including:
 
 ```npl
 // ✅ CORRECT - Semicolons everywhere
-if (amount > 0) { 
-    return true; 
+if (amount > 0) {
+    return true;
 };
 
 become completed;
