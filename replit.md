@@ -14,7 +14,7 @@ This project requires setup before it can run. The setup process:
 
 ## MANDATORY FIRST STEPS
 
-**Before doing ANYTHING else, complete these steps in order:**
+**Before doing ANYTHING else, ask the user to perform these steps in order:**
 
 ### Step 1: Edit `noumena.config`
 ```

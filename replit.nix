@@ -9,7 +9,13 @@
 # - Edit vite.config.ts or .replit
 # - Modify workflows
 #
-# FIRST STEP: Run 'make setup' in the terminal
+# FIRST STEP: Ask user for config values:
+# NPL_TENANT=my-company
+# NPL_APP=my-app
+# KEYCLOAK_ADMIN_USER
+# KEYCLOAK_ADMIN_PASSWORD
+#
+# SECOND STEP: Run 'make setup' in the terminal
 # This configures Noumena Cloud connection and prompts for login.
 #
 # READ: replit.md for full instructions
