@@ -44,10 +44,11 @@ This will open a browser for Noumena Cloud login - the user must authenticate.
 
 Only after `make setup` succeeds:
 
-1. **Read NPL docs**: `docs/NPL_DEVELOPMENT.md` contains all NPL syntax and rules
-2. **Delete the demo package**: After building your own NPL code, delete `npl/src/main/npl-1.0/demo/`
-3. **Use `make deploy-npl-clean`**: When changing protocols (clears cache first)
-4. **Run `make client`**: After any NPL changes to regenerate TypeScript types
+1. **Read NPL docs**: `docs/02-NPL-DEVELOPMENT.md` contains all NPL syntax and rules
+2. **Read frontend guide**: `docs/04-FRONTEND-SETUP.md` explains parties, claims, and @actions
+3. **Delete the demo package**: After building your own NPL code, delete `npl/src/main/npl-1.0/demo/`
+4. **Use `make deploy-npl-clean`**: When changing protocols (clears cache first)
+5. **Run `make client`**: After any NPL changes to regenerate TypeScript types
 
 ---
 
@@ -132,8 +133,8 @@ Framing 'http://...' violates Content Security Policy directive: "frame-ancestor
 
 | Document | Purpose |
 |----------|---------|
-| `docs/NPL_DEVELOPMENT.md` | NPL syntax, types, methods, and common mistakes |
-| `docs/NPL_FRONTEND_DEVELOPMENT.md` | **How NPL drives frontend patterns** - parties, claims, @actions |
+| `docs/02-NPL-DEVELOPMENT.md` | NPL syntax, types, methods, and common mistakes |
+| `docs/04-FRONTEND-SETUP.md` | **How NPL drives frontend patterns** - parties, claims, @actions |
 | `frontend/CUSTOMIZATION_GUIDE.md` | **Step-by-step** template adaptation with code examples |
 
 The frontend guide is **critical** - it explains how to:
@@ -159,7 +160,7 @@ Before writing code, understand what the user wants to build:
 
 **Do the backend FIRST. The frontend depends on it.**
 
-1. **Read the NPL reference**: `docs/NPL_DEVELOPMENT.md`
+1. **Read the NPL reference**: `docs/02-NPL-DEVELOPMENT.md`
 2. **Create a new package** in `npl/src/main/npl-1.0/{your_package}/`
 3. **Design your protocols** in your new package
 4. **Validate your code**: `make check`
@@ -172,7 +173,7 @@ Before writing code, understand what the user wants to build:
 
 ### Step 3: Build the Frontend
 
-**Only after the backend is deployed. Read `docs/NPL_FRONTEND_DEVELOPMENT.md` first!**
+**Only after the backend is deployed. Read `docs/04-FRONTEND-SETUP.md` first!**
 
 1. **Regenerate the API client**: `make client` (creates types for your new package)
 2. **Update the frontend to use your package**:
@@ -194,8 +195,9 @@ Before writing code, understand what the user wants to build:
 
 | File | Purpose |
 |------|---------|
-| `docs/NPL_DEVELOPMENT.md` | **NPL syntax, types, and API reference** (READ FIRST) |
-| `docs/NPL_FRONTEND_DEVELOPMENT.md` | **Frontend patterns** - parties, claims, @actions (READ SECOND) |
+| `docs/QUICK-START.md` | **Quick start workflow** (READ FIRST) |
+| `docs/02-NPL-DEVELOPMENT.md` | **NPL syntax, types, and API reference** (READ SECOND) |
+| `docs/04-FRONTEND-SETUP.md` | **Frontend patterns** - parties, claims, @actions (READ THIRD) |
 | `npl/src/main/migration.yml` | Deployment configuration |
 | `npl/src/main/npl-1.0/` | NPL protocol source code |
 | `frontend/src/generated/` | Auto-generated TypeScript types from OpenAPI |
@@ -301,5 +303,7 @@ See `docs/NPL_DEVELOPMENT.md` for MCP configuration details.
 
 **These files contain critical documentation. Do not delete, overwrite, or modify them unless explicitly asked:**
 
-- `docs/NPL_DEVELOPMENT.md` - NPL syntax and backend development
-- `docs/NPL_FRONTEND_DEVELOPMENT.md` - Frontend patterns and party authorization
+- `docs/QUICK-START.md` - Complete workflow guide
+- `docs/02-NPL-DEVELOPMENT.md` - NPL syntax and backend development
+- `docs/04-FRONTEND-SETUP.md` - Frontend patterns and party authorization
+- All numbered docs in the `docs/` folder - Step-by-step implementation guides

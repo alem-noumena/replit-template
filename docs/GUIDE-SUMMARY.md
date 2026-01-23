@@ -1,130 +1,127 @@
-# AI Guide Summary
+# NPL Replit Template - Guide Summary
 
 ## Overview
 
-This guide provides **complete instructions** for generating a full-stack application from NPL protocols, including:
-- Complete application infrastructure (Docker, services, configuration)
-- Keycloak role generation from NPL protocol parties
-- Complete React/TypeScript frontend with all patterns
+This template provides **complete instructions** for building NPL applications on Replit, including:
+- NPL protocol development on Noumena Cloud
+- Party automation and authorization
+- React/TypeScript frontend with generated API clients
 
 ## Guide Files
 
-### Prerequisites & Setup
-1. **PREREQUISITES.md** - Required tools and setup
-2. **QUICK-START.md** - Quick start guide
-3. **01-PROJECT-SETUP.md** - Project initialization and structure
-4. **02-NPL-DEVELOPMENT.md** - NPL development guidelines and syntax
-5. **03-KEYCLOAK-PROVISIONING.md** - Keycloak setup and role generation
-6. **04-FRONTEND-SETUP.md** - Frontend project initialization
+### Quick Start & Setup
+1. **QUICK-START.md** - Fast-track workflow for building NPL apps
+2. **01-PROJECT-SETUP.md** - Replit environment setup and configuration
 
-### Frontend Generation
-7. **05-SIDEBAR-NAVIGATION.md** - Collapsible sidebar navigation
-   - Generate sidebar from packages
-   - Collapsible sections for protocols
-   - Collapsible sidebar (full/collapsed states)
+### Backend Development
+3. **02-NPL-DEVELOPMENT.md** - NPL syntax, types, and protocol development
+   - Protocol structure and best practices
+   - Party declarations and @api annotations
+   - Frontend commenting conventions
+   - Common syntax rules and pitfalls
+
+4. **02a-PARTY-AUTOMATION.md** - Party automation rules
+   - Automatic party assignment from JWT claims
+   - Extract, set, and require patterns
+   - Frontend integration
+
+5. **02b-NPL-TESTING.md** - NPL unit testing
+   - Test file organization
+   - Test syntax and assertions
+
+### Frontend Development
+6. **04-FRONTEND-SETUP.md** - Frontend patterns and NPL integration
+   - Parties and authorization concepts
+   - Creating protocol instances
+   - The @actions array and UI control
+   - API path formats
+   - Authentication and Keycloak integration
+
+7. **05-SIDEBAR-NAVIGATION.md** - Sidebar navigation component
+   - Navigation from NPL packages
    - Role-based visibility
    - Responsive design
 
-8. **06-OVERVIEW-PAGES.md** - Table pages
-   - One overview page per protocol
-   - Data tables with search/filter
-   - "Create New" buttons
-   - Real-time updates via SSE
+8. **06-OVERVIEW-PAGES.md** - Overview/list pages
+   - Data tables with search and filter
+   - Create buttons
+   - Protocol instance lists
 
-9. **07-DETAIL-PAGES.md** - Detail views
+9. **07-DETAIL-PAGES.md** - Detail pages
+   - Variable display
    - Action buttons integration
-   - Section organization from NPL comments
-   - Variable display based on annotations
+   - Section organization
 
-10. **08-CREATION-FORMS.md** - Form generation
+10. **08-CREATION-FORMS.md** - Creation forms
     - Forms from protocol parameters
-    - Validation from NPL `require()` statements
-    - Field type mapping
+    - Validation logic
+    - Party assignment
 
-11. **09-ACTION-BUTTONS.md** - Centralized button library
-    - One button per `@api` permission
-    - Validation from `require()` statements
-    - Consistent dialog patterns
+11. **09-ACTION-BUTTONS.md** - Action button patterns
+    - Button components per permission
+    - Dialog patterns
+    - API integration
 
-12. **10-CODE-TEMPLATES.md** - Complete code examples
-    - Copy-paste ready templates
+12. **10-CODE-TEMPLATES.md** - Code templates and examples
     - Service provider
     - Router configuration
-    - Complete component examples
+    - Component examples
 
-13. **11-STEP-BY-STEP.md** - Complete workflow
-    - Phase-by-phase instructions
-    - Checklist for completion
-    - Troubleshooting guide
-
-### Additional Features
-14. **12-LOCALIZATION.md** - Internationalization (i18n)
-    - react-i18next setup
-    - Translation file structure
-    - Language switcher component
-    - Multi-language support
-
-15. **13-KEYCLOAK-THEMING.md** - Keycloak login theme customization
-    - Custom theme structure
-    - CSS styling
-    - Template customization
-    - Branding and design
+### Additional Resources
+13. **14-TROUBLESHOOTING.md** - Common issues and solutions
+14. **15-SEED-SCRIPTS.md** - Seed data and bootstrapping
 
 ## Key Features
 
-### Automatic Role Generation
-- **Extracts parties** from NPL protocol declarations
-- **Generates Keycloak roles** automatically
-- **Creates demo users** for each role
-- **Uses context** from NPL generation prompt for descriptions
+### Replit-Optimized Setup
+- **Noumena Cloud integration** - Backend runs on Noumena Cloud
+- **Make commands** for all operations
+- **Environment configuration** via `noumena.config`
+- **Automatic API client generation** from deployed NPL
 
-### Complete Application Stack
-- **Docker Compose** with all services
-- **Makefile** for common operations
-- **Environment configuration** templates
-- **Service dependencies** and health checks
+### NPL Development
+- **Party automation** - Automatic party assignment from JWT
+- **Protocol validation** - `make check` before deployment
+- **Testing support** - Unit tests for NPL protocols
 
 ### Frontend Patterns
 - **Protocol-centric** architecture
-- **Backend actions** as source of truth
-- **Consistent patterns** across all components
-- **Real-time updates** via SSE
+- **Backend @actions** as source of truth for UI
+- **Generated TypeScript types** from OpenAPI
+- **Party-based authorization** via JWT claims
 
-## Usage
+## Workflow
 
-1. **Copy the `/ai-guide-npl` folder** into your clean repository
-2. **Follow guides 09-10** to set up infrastructure
-3. **Follow guide 00** to set up frontend
-4. **Follow guides 01-08** to generate frontend
-5. **Use guide 08** as a checklist for the complete workflow
+1. **Read QUICK-START.md** for the complete workflow
+2. **Configure environment** (01-PROJECT-SETUP.md)
+3. **Develop NPL protocols** (02-NPL-DEVELOPMENT.md)
+4. **Deploy to Noumena Cloud** (`make deploy-npl`)
+5. **Generate API client** (`make client`)
+6. **Customize frontend** (guides 04-10)
+7. **Test and deploy** (`make run` or `make deploy`)
 
-## What Gets Generated
+## What's Included
 
-### Infrastructure
-- ✅ Docker Compose configuration
-- ✅ Makefile with all commands
-- ✅ Environment variable templates
-- ✅ Keycloak roles from NPL parties
-- ✅ Service configurations
+### Backend (NPL on Noumena Cloud)
+- ✅ NPL protocol development guides
+- ✅ Party automation configuration
+- ✅ Testing framework
+- ✅ Deployment scripts
 
-### Frontend
-- ✅ Sidebar navigation from packages
-- ✅ Overview pages (one per protocol)
-- ✅ Detail pages (one per protocol)
-- ✅ Creation forms (one per protocol)
-- ✅ Action button library (one per @api action)
-- ✅ Routes and navigation
-- ✅ Real-time updates
+### Frontend (React on Replit)
+- ✅ Generated TypeScript API client
+- ✅ Pre-built components (customizable)
+- ✅ Sidebar navigation
+- ✅ Overview pages, detail pages, forms
+- ✅ Action button patterns
+- ✅ Authentication with Keycloak
 
 ## Result
 
-A **complete, production-ready application** with:
-- Full backend infrastructure
-- Automatic role-based access control
-- Complete frontend with all patterns
-- Consistent UI/UX
-- Real-time updates
-- Proper error handling
-
-All generated from NPL protocols and this guide!
+A **complete NPL application** with:
+- NPL backend on Noumena Cloud
+- React frontend on Replit
+- Automatic role-based access control via parties
+- Generated API types and client
+- Customizable UI components
 

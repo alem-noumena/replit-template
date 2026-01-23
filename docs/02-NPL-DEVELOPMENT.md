@@ -540,5 +540,6 @@ var result = if (condition) { "yes"; } else { "no"; };
 ## Next Steps
 
 Once NPL protocols are developed with proper annotations, proceed to:
-- [03-KEYCLOAK-PROVISIONING.md](./03-KEYCLOAK-PROVISIONING.md) - Generate Keycloak roles from protocol parties
+- [02a-PARTY-AUTOMATION.md](./02a-PARTY-AUTOMATION.md) - Configure party automation rules
+- [04-FRONTEND-SETUP.md](./04-FRONTEND-SETUP.md) - Frontend development patterns
 

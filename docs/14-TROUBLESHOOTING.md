@@ -5,7 +5,7 @@ This guide documents common issues encountered during NPL application developmen
 ## Table of Contents
 
 1. [NPL Compilation Issues](#1-npl-compilation-issues)
-2. [Docker and Database Issues](#2-docker-and-database-issues)
+2. [Deployment Issues](#2-deployment-issues)
 3. [API Path Configuration](#3-api-path-configuration)
 4. [Keycloak Issues](#4-keycloak-issues)
 5. [Frontend Integration Issues](#5-frontend-integration-issues)
@@ -43,49 +43,52 @@ private var medicationResumeDate: Optional<DateTime> = optionalOf<DateTime>();
 
 ---
 
-## 2. Docker and Database Issues
+## 2. Deployment Issues
 
 ### 2.1 NPL Type Redefinition Errors
 
 **Error:**
 ```
-Caused by: com.noumenadigital.npl.lang.RedefinitionErrorException: 
-E0020: Attempt to redefine 'TypeName', already defined at 'file:/migrations/npl-1.0/package/File.npl:3'
+E0020: Attempt to redefine 'TypeName', already defined in previous deployment
 ```
 
-**Cause:** The database contains migration state from a previous application run with different NPL packages or type definitions. This commonly happens when:
-- You rename NPL packages (e.g., `cooperlife` → `cooper`)
-- You rename or reorganize NPL type definitions
+**Cause:** Noumena Cloud retains migration state from previous deployments. This happens when:
+- You rename NPL packages
+- You rename or reorganize type definitions
 - You change the structure of existing protocols
 
-**Solution:** Remove Docker volumes to clear the database state:
+**Solution:** Clear the cloud cache before deploying:
 
 ```bash
-# Stop all containers and remove volumes
-docker compose down -v
+# Clear Noumena Cloud cache
+npl cloud clear --tenant $NPL_TENANT --app $NPL_APP
 
-# Start fresh
-docker compose up --build -d
+# Then deploy fresh
+make deploy-npl
 ```
 
-**Prevention:** When making significant changes to NPL package structure:
-1. Always stop containers first: `docker compose down`
-2. Remove volumes: `docker compose down -v`
-3. Rebuild and start: `docker compose up --build -d`
-
-### 2.2 Engine Container Keeps Restarting
-
-**Symptoms:** The engine container shows status "Restarting" repeatedly.
-
-**Diagnosis:** Check engine logs:
+**Or use the combined command:**
 ```bash
-docker compose logs engine 2>&1 | tail -100
+make deploy-npl-clean
+```
+
+**Prevention:** When making significant NPL structure changes, always clear first.
+
+### 2.2 Deployment Fails with Validation Errors
+
+**Symptoms:** `make deploy-npl` fails with NPL validation errors.
+
+**Diagnosis:** Run validation locally first:
+```bash
+make check
 ```
 
 **Common Causes:**
-1. **NPL compilation errors** - Check for syntax errors in NPL files
-2. **Database connection issues** - Ensure engine-db is healthy first
-3. **Migration conflicts** - See section 2.1 above
+1. **NPL syntax errors** - Fix syntax issues shown in `make check` output
+2. **Missing required fields** - Ensure all protocol parameters are properly defined
+3. **Type mismatches** - Verify all type definitions are correct
+
+**Solution:** Fix the NPL errors shown in `make check` output, then retry deployment.
 
 ---
 
@@ -701,47 +704,49 @@ document.getElementById('fieldName').value = 'value';
 
 ## Quick Reference: Common Commands
 
-### Reset Everything
+### Setup and Configuration
 ```bash
-# Full reset - removes all data
-docker compose down -v
-docker compose up --build -d
+# Full setup (interactive)
+make setup
+
+# Check environment is configured correctly
+make preflight
+
+# Login to Noumena Cloud
+make login
 ```
 
-### Check Service Health
+### NPL Development
 ```bash
-# View all container status
-docker compose ps
+# Validate NPL code
+make check
 
-# Check specific service logs
-docker compose logs engine 2>&1 | tail -50
-docker compose logs keycloak 2>&1 | tail -50
-docker compose logs keycloak-provisioning 2>&1 | tail -30
+# Deploy to Noumena Cloud
+make deploy-npl
+
+# Clear cache and deploy
+make deploy-npl-clean
 ```
 
-### Rebuild Specific Service
+### Frontend Development
 ```bash
-# Rebuild and restart frontend only
-docker compose up -d --build frontend
+# Generate TypeScript API client
+make client
 
-# Rebuild and restart engine only  
-docker compose up -d --build engine
+# Start dev server
+make run
+
+# Deploy frontend to Noumena Cloud
+make deploy-frontend
 ```
 
-### Verify API Endpoints
+### User Management
 ```bash
-# Test API endpoint (without auth - should return 401)
-curl -s http://localhost:12000/npl/cooper/DogProfile/
+# Configure Keycloak for Replit
+make keycloak
 
-# Test with auth token
-TOKEN=$(curl -s -X POST "http://localhost:11000/realms/cooper/protocol/openid-connect/token" \
-  -d "client_id=cooper-app" \
-  -d "username=owner@cooper.app" \
-  -d "password=welcome" \
-  -d "grant_type=password" | jq -r '.access_token')
-
-curl -s http://localhost:12000/npl/cooper/DogProfile/ \
-  -H "Authorization: Bearer $TOKEN"
+# Create test users (alice, bob, etc.)
+make users
 ```
 
 ---
@@ -750,31 +755,37 @@ curl -s http://localhost:12000/npl/cooper/DogProfile/ \
 
 When something goes wrong, follow this order:
 
-1. **Check Docker container status**
+1. **Check environment configuration**
    ```bash
-   docker compose ps
+   make preflight
    ```
 
-2. **Check logs of failing service**
-   ```bash
-   docker compose logs <service-name> 2>&1 | tail -100
-   ```
-
-3. **For NPL/Engine issues:**
-   - Check NPL compilation: `cd npl && mvn package`
+2. **For NPL deployment issues:**
+   - Check validation: `make check`
    - Look for reserved keyword errors
    - Look for type redefinition errors
+   - Try clearing cache: `make deploy-npl-clean`
 
-4. **For Database issues:**
-   - Reset with `docker compose down -v`
+3. **For API client generation issues:**
+   - Ensure NPL is deployed: `make deploy-npl`
+   - Check `.env` file exists and has correct URLs
+   - Regenerate client: `make client`
+   - Verify generated files in `frontend/src/generated/`
 
-5. **For Frontend issues:**
+4. **For Frontend issues:**
    - Check browser console for errors
    - Check network tab for failed requests
-   - Verify API paths match OpenAPI spec
+   - Verify API paths in generated client
+   - Check authentication token is being sent
 
-6. **For Auth issues:**
-   - Check Keycloak provisioning logs
-   - Verify realm and client configuration
-   - Test token retrieval manually
+5. **For Auth issues:**
+   - Run `make keycloak` to configure Keycloak client
+   - Check Keycloak secrets are set in Replit Secrets tab
+   - Verify you can login via the frontend
+   - Check browser network tab for auth-related errors
+
+6. **For "Permission Denied" or 403 errors:**
+   - Verify party automation rules in `npl/src/main/rules.yml`
+   - Check user has required claims/roles
+   - Verify JWT token contains expected claims
 

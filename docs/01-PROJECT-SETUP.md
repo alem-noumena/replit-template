@@ -1,4 +1,4 @@
-# 01 - Project Setup
+# 01 - Project Setup for Replit
 
 ## What is NPL?
 
@@ -7,7 +7,14 @@
 - Multi-party permissions
 - Automatic REST API generation
 - Automatic persistence
--
+
+## Replit + Noumena Cloud Architecture
+
+This template is optimized for Replit and connects to Noumena Cloud:
+- NPL backend runs on Noumena Cloud (no local Docker needed)
+- React frontend runs on Replit
+- Authentication via Keycloak on Noumena Cloud
+- All configuration via `noumena.config` and `.env`
 ## ⚠️ CRITICAL: You MUST Follow These Phases in Order
 
 **The development workflow has THREE PHASES that must be completed sequentially:**
